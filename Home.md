@@ -5,3 +5,7 @@
 **Deployment details:** We use SSL for our etherpad-lite instance, which means that to run on Heroku, we need [our own forked version of `etherpad-lite`](https://github.com/OpenNews/etherpad-lite) that includes [`heroku-ssl-redirect`](https://github.com/nodenica/node-heroku-ssl-redirect). That means we also use [a forked version of `etherpad-lite-heroku`](https://github.com/OpenNews/etherpad-lite-heroku), which pulls in our version of the etherpad software as a submodule.
 
 The `etherpad-lite-heroku` wrapper is what actually gets deployed to Heroku, where it runs [a launch script](https://github.com/OpenNews/etherpad-lite-heroku/blob/master/preparse.rb) that does some config and starts the etherpad service.
+
+### Release commits
+v1.8.0 https://github.com/OpenNews/etherpad-lite/commit/df18194a9394386061ecc9ec14da8b42a3177226
+v1.8.6 https://github.com/OpenNews/etherpad-lite/commit/fc30a312f8dc2ddb24ffd9350af20c076b5f039f
