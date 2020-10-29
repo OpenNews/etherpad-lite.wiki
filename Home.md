@@ -8,4 +8,5 @@ The `etherpad-lite-heroku` wrapper is what actually gets deployed to Heroku, whe
 
 ### Release commits
 v1.8.0 https://github.com/OpenNews/etherpad-lite/commit/df18194a9394386061ecc9ec14da8b42a3177226
+
 v1.8.6 https://github.com/OpenNews/etherpad-lite/commit/fc30a312f8dc2ddb24ffd9350af20c076b5f039f
