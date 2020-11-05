@@ -38,6 +38,7 @@ To update the submodule reference:
 3) run `git pull`
 4) run `git checkout [ COMMIT ID]` (You should then see a message that says "HEAD is now at [ COMMIT ID] [ COMMIT MESSAGE]")
 5) cd back out to the project root directory and run `git add etherpad-lite/`
+6) run `npm install --save` to make sure `package-lock.json` gets any updates
 6) commit changes with a message like "update etherpad-lite to [ RELEASE ID]"
 7) push those changes to our fork of etherpad-lite-heroku on GitHub
 
