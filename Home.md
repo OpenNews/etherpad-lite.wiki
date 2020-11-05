@@ -7,8 +7,9 @@
 The `etherpad-lite-heroku` wrapper is what actually gets deployed to Heroku, where it runs [a launch script](https://github.com/OpenNews/etherpad-lite-heroku/blob/master/preparse.rb) that does some config and starts the etherpad service.
 
 ### Release commits
-v1.8.0
-etherpad-lite https://github.com/OpenNews/etherpad-lite/commit/df18194a9394386061ecc9ec14da8b42a3177226
-etherpad-lite-heroku https://github.com/OpenNews/etherpad-lite-heroku/commit/ee901df8b81da946a5d2567f8dc7a1cc55e8d371
+
+**v1.8.0**
+etherpad-lite https://github.com/OpenNews/etherpad-lite/commit/df18194a9394386061ecc9ec14da8b42a3177226  
+etherpad-lite-heroku https://github.com/OpenNews/etherpad-lite-heroku/commit/ee901df8b81da946a5d2567f8dc7a1cc55e8d371  
 
 
