@@ -1,4 +1,4 @@
-## Quick background on how OpenNews etherpad works
+# How OpenNews etherpad works
 
 **Overview:** We run an `etherpad-lite` instance on Heroku, which is publicly available at https://etherpad.opennews.org. The instance uses a Postgres db and a Standard 1X dyno (512MB RAM, 1x CPU share). In testing via `etherpad-load-test`, these resources are more than enough to handle our normal traffic.
 
@@ -6,7 +6,58 @@
 
 The `etherpad-lite-heroku` wrapper is what actually gets deployed to Heroku, where it runs [a launch script](https://github.com/OpenNews/etherpad-lite-heroku/blob/master/preparse.rb) that does some config and starts the etherpad service.
 
-### Release commits
+## How to update our etherpad installation
+
+### First, update our fork of etherpad-lite
+
+We run an OpenNews forked version of etherpad-lite so we can customize a couple things:
+
+* Since we're running on Heroku, we need to use `heroku-ssl-redirect` to force all traffic over to https. That means we have to change a bit of routing code.
+* We also make a few font, font-size, and font-color tweaks to the standard colibris theme.
+
+To update the OpenNews fork to a new version of etherpad-lite:
+
+1) in your local git directory for the project, run `git fetch upstream`
+2) run `git merge upstream/master [ RELEASE ID ]` (e.g. "git merge upstream/master 1.8.6")
+3) you should see merge conflicts in `src/package.json` and `src/package-lock.json`. Resolve them by first accepting all the upstream changes, which will temporarily remove `heroku-ssl-redirect`:
+4) run `git checkout --theirs src/package-lock.json`
+5) run `git checkout --theirs src/package.json`
+6) edit `src/package.json` to add `"heroku-ssl-redirect": "0.0.3",` to the list of dependencies. (We pin to that version because later versions change from `require` to `import` syntax and this one works fine for our needs.)
+7) cd into the `etherpad-lite/src` directory, then run `npm install --save` (this will add a `heroku-ssl-redirect` listing to `package-lock.json`)
+8) cd back out to the `etherpad-lite` directory and commit changes with a message like "update local to upstream [ RELEASE ID]"
+9) push those changes to our fork of etherpad-lite on GitHub. (They have to be on GitHub for the build process to work later on.)
+
+### Then update our fork of etherpad-lite-heroku
+
+This is a light wrapper around etherpad-lite that makes it easier to run on Heroku. We run an OpenNews fork of this project as well, to track our customized etherpad settings. It also references the OpenNews fork of etherpad-lite as a git submodule.
+
+To update the submodule reference:
+
+1) copy the git commit ID for the updated OpenNews fork of etherpad-lite. (If you've just finished updating that fork, you can just click on the commit from the project's GitHub homepage, and then copy the commit ID from that page.)
+2) in your local git directory for `etherpad-lite-heroku`, cd into the `etherpad-lite` directory
+3) run `git pull`
+4) run `git checkout [ COMMIT ID]` (You should then see a message that says "HEAD is now at [ COMMIT ID] [ COMMIT MESSAGE]")
+5) cd back out to the project root directory and run `git add etherpad-lite/`
+6) commit changes with a message like "update etherpad-lite to [ RELEASE ID]"
+7) push those changes to our fork of etherpad-lite-heroku on GitHub
+
+Now that both of the OpenNews project forks are updated, it's time for Heroku.
+
+### First, test the updated software on our staging installation
+
+1) open the opennews-staging-etherpad app dashboard on Heroku, and click the Papertrail resource to open real-time logging so you can monitor this next part
+2) in your local git directory for `etherpad-lite-heroku`, run `git remote -v`
+3) you _should_ see two Heroku remotes: one called `heroku` (our production install), and one called `heroku-staging` (our staging install)
+4) run `git push heroku-staging master`, which will trigger a new build
+5) watch the logging for any errors. If it happens to take too long to install the node modules, you may need to manually restart the Heroku dynos to trigger that process again
+6) once you see that the app is up and running, visit an etherpad at https://opennews-etherpad-staging.herokuapp.com/ to test the new version of the software
+
+### When everything looks good on staging, update production
+
+1) from your local git directory for `etherpad-lite-heroku`, run `git push heroku master` to trigger a new production build
+2) follow the same process as above for monitoring and testing
+
+## Release commits for reference
 
 **v1.8.6**
 
