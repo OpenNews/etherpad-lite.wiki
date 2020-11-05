@@ -10,10 +10,10 @@ The `etherpad-lite-heroku` wrapper is what actually gets deployed to Heroku, whe
 
 ### First, update our fork of etherpad-lite
 
-We run an OpenNews forked version of etherpad-lite so we can customize a couple things:
+We run [an OpenNews fork of etherpad-lite](https://github.com/OpenNews/etherpad-lite) so we can customize a couple things:
 
-* Since we're running on Heroku, we need to use `heroku-ssl-redirect` to force all traffic over to https. That means we make a small change to the routing code.
-* We also tweak a few font, font-size, and font-color settings in etherpad-lite's standard "colibris" theme.
+* Since we're running on Heroku, we use [`heroku-ssl-redirect`](https://www.npmjs.com/package/heroku-ssl-redirect) to force all traffic over to https. That means we need to add it as a project dependency and make a small change to etherpad-lite's routing code.
+* We also [tweak a few font, font-size, and font-color settings](https://github.com/OpenNews/etherpad-lite/commit/1039ba6d8cc9097b2063c9b40a29b380b5a83850) in etherpad-lite's standard "colibris" theme.
 
 To update the OpenNews fork to a new release of etherpad-lite:
 
@@ -54,8 +54,9 @@ Now that both of the OpenNews project forks are updated, it's time for Heroku.
 
 ### When everything looks good on staging, update production
 
-1) from your local git directory for `etherpad-lite-heroku`, run `git push heroku master` to trigger a new production build
-2) follow the same process as above for monitoring and testing
+1) open the opennews-etherpad app dashboard on Heroku, and click the Papertrail resource to open real-time logging so you can monitor this next part
+2) from your local git directory for `etherpad-lite-heroku`, run `git push heroku master` to trigger a new production build
+3) follow the same process as above for monitoring and testing
 
 ## Release commits for reference
 
