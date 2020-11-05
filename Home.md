@@ -12,10 +12,10 @@ The `etherpad-lite-heroku` wrapper is what actually gets deployed to Heroku, whe
 
 We run an OpenNews forked version of etherpad-lite so we can customize a couple things:
 
-* Since we're running on Heroku, we need to use `heroku-ssl-redirect` to force all traffic over to https. That means we have to change a bit of routing code.
-* We also make a few font, font-size, and font-color tweaks to the standard colibris theme.
+* Since we're running on Heroku, we need to use `heroku-ssl-redirect` to force all traffic over to https. That means we make a small change to the routing code.
+* We also tweak a few font, font-size, and font-color settings in etherpad-lite's standard "colibris" theme.
 
-To update the OpenNews fork to a new version of etherpad-lite:
+To update the OpenNews fork to a new release of etherpad-lite:
 
 1) in your local git directory for the project, run `git fetch upstream`
 2) run `git merge upstream/master [ RELEASE ID ]` (e.g. "git merge upstream/master 1.8.6")
@@ -29,7 +29,7 @@ To update the OpenNews fork to a new version of etherpad-lite:
 
 ### Then update our fork of etherpad-lite-heroku
 
-This is a light wrapper around etherpad-lite that makes it easier to run on Heroku. We run an OpenNews fork of this project as well, to track our customized etherpad settings. It also references the OpenNews fork of etherpad-lite as a git submodule.
+This is a light wrapper around etherpad-lite that makes it easier to run on Heroku. We run [an OpenNews fork of this project](https://github.com/OpenNews/etherpad-lite-heroku) as well, to track our customized etherpad settings. It also references the OpenNews fork of etherpad-lite as a git submodule.
 
 To update the submodule reference:
 
