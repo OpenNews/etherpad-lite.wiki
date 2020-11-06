@@ -36,7 +36,7 @@ To update the submodule reference:
 1) copy the git commit ID for the update you just made to the OpenNews fork of etherpad-lite. (You can just click on the commit from the project's GitHub homepage, and then copy the commit ID from that page.)
 2) in your local git directory for `etherpad-lite-heroku`, cd into the `etherpad-lite` directory
 3) run `git pull`
-4) run `git checkout [ COMMIT ID]` (You should then see a message that says "HEAD is now at [ COMMIT ID] [ COMMIT MESSAGE]")
+4) run `git checkout [ COMMIT ID ]` (You should then see a message that says "HEAD is now at [ COMMIT ID] [ COMMIT MESSAGE]")
 5) cd back out to the project root directory and run `git add etherpad-lite/`
 6) run `npm install --save` to make sure `package-lock.json` gets any updates
 6) commit changes with a message like "update etherpad-lite to [ RELEASE ID]"
