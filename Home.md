@@ -19,7 +19,7 @@ To update the OpenNews fork to a new release of etherpad-lite:
 
 1) in your local git directory for the project, run `git fetch upstream`
 2) run `git merge upstream/master [ RELEASE ID ]` (e.g. "git merge upstream/master 1.8.6")
-3) you should see merge conflicts in `src/package.json` and `src/package-lock.json`. Resolve them by first accepting all the upstream changes, which will temporarily remove `heroku-ssl-redirect`:
+3) you should see merge conflicts in `src/package.json` and `src/package-lock.json`. Resolve them by first accepting all the upstream changes (steps 4 and 5 in this process), which will temporarily remove `heroku-ssl-redirect`:
 4) run `git checkout --theirs src/package-lock.json`
 5) run `git checkout --theirs src/package.json`
 6) edit `src/package.json` to add `"heroku-ssl-redirect": "0.0.3",` to the list of dependencies. (We pin to that version because later versions change from `require` to `import` syntax and this one works fine for our needs.)
