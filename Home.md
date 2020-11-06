@@ -48,7 +48,7 @@ Now that both of the OpenNews project forks are updated, it's time for Heroku.
 
 1) open the opennews-staging-etherpad app dashboard on Heroku, and click the Papertrail resource to open real-time logging so you can monitor this next part
 2) in your local git directory for `etherpad-lite-heroku`, run `git remote -v`
-3) you _should_ see two Heroku remotes: one called `heroku` (our production install), and one called `heroku-staging` (our staging install)
+3) you _should_ see two Heroku remotes: one called `heroku` (our production install), and one called `heroku-staging` (our staging install). If you don't see those remotes, or if this is the first time you're running through this process, you'll need to add them
 4) run `git push heroku-staging master`, which will trigger a new build
 5) watch the logging for any errors. If it happens to take too long to install the node modules, you may need to manually restart the Heroku dynos to trigger that process again
 6) once you see that the app is up and running, visit an etherpad at our staging installation on Heroku to test the new version of the software
